@@ -1,0 +1,19 @@
+name: drupal-voting
+recipe: drupal10
+config:
+  webroot: .
+  php: '8.2'
+  xdebug: true
+  database: mariadb:10.6
+  composer_version: 2
+services:
+  appserver:
+    type: php:8.2
+    build_as_root:
+      - apt-get update -y && apt-get install -y git unzip
+tooling:
+  drush:
+    service: appserver
+    cmd: vendor/bin/drush
+  composer:
+    service: appserver
