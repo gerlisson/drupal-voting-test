@@ -1,0 +1,4 @@
+services:
+  simple_voting_system.voting_service:
+    class: Drupal\simple_voting_system\Service\VotingService
+    arguments: ['@entity_type.manager']

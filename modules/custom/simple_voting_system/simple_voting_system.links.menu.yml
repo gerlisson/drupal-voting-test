@@ -1,0 +1,24 @@
+simple_voting_system.admin:
+  title: 'Simple Voting System'
+  description: 'Voting system configuration and management.'
+  parent: system.admin_config
+  route_name: simple_voting_system.admin_dashboard
+  weight: 100
+
+simple_voting_system.questions:
+  title: 'Questions'
+  description: 'Manage voting questions.'
+  parent: simple_voting_system.admin
+  route_name: entity.question.collection
+
+simple_voting_system.answers:
+  title: 'Answers'
+  description: 'Manage possible answers.'
+  parent: simple_voting_system.admin
+  route_name: entity.answer.collection
+
+simple_voting_system.votes:
+  title: 'Votes'
+  description: 'View user votes.'
+  parent: simple_voting_system.admin
+  route_name: entity.vote.collection

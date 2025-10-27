@@ -1,0 +1,10 @@
+name: Simple Voting System
+type: module
+description: Provides a simple voting system with admin and API interfaces.
+core_version_requirement: ^10
+package: Custom
+version: 1.0
+dependencies:
+  - drupal:user
+  - drupal:field
+  - drupal:system

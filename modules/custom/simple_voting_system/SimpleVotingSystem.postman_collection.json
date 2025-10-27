@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Simple Voting System API",
+    "_postman_id": "a1f6bfa8-0012-40a8-a07f-97d8dbd3b007",
+    "description": "Coleção de endpoints para o módulo Simple Voting System (Drupal 10). Contém as rotas públicas de acesso à API externa de votação.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Listar todas as perguntas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/questions",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "questions"]
+        },
+        "description": "Retorna todas as perguntas ativas com suas opções de resposta."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Obter pergunta específica",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/questions/{{question_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "questions", "{{question_id}}"]
+        },
+        "description": "Retorna os detalhes de uma pergunta específica e suas respostas."
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Registrar voto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": 1,\n    \"question_id\": 1,\n    \"answer_id\": 2\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/vote",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "vote"]
+        },
+        "description": "Registra o voto de um usuário em uma pergunta. Um mesmo usuário não pode votar mais de uma vez na mesma pergunta. Se a pergunta tiver `show_results = true`, retorna também os resultados atualizados."
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Resultados da pergunta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/results/{{question_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "results", "{{question_id}}"]
+        },
+        "description": "Retorna o total de votos por resposta para a pergunta especificada. Disponível apenas se `show_results = true`."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost"
+    },
+    {
+      "key": "question_id",
+      "value": "1"
+    }
+  ]
+}

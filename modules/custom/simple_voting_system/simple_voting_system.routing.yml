@@ -1,0 +1,51 @@
+simple_voting_system.test:
+  path: '/admin/config/simple-voting/test'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\TestController::test'
+    _title: 'Simple Voting Test'
+  requirements:
+    _permission: 'access administration pages'
+
+simple_voting_system.admin_dashboard:
+  path: '/admin/config/simple-voting'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\AdminController::dashboard'
+    _title: 'Simple Voting System'
+  requirements:
+    _permission: 'administer simple voting system'
+
+# =========================
+#  API External Endpoints
+# =========================
+
+simple_voting_system.api.questions:
+  path: '/api/v1/questions'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\VotingApiController::getQuestions'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+simple_voting_system.api.question:
+  path: '/api/v1/questions/{id}'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\VotingApiController::getQuestion'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+
+simple_voting_system.api.vote:
+  path: '/api/v1/vote'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\VotingApiController::postVote'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+simple_voting_system.api.results:
+  path: '/api/v1/results/{question_id}'
+  defaults:
+    _controller: '\Drupal\simple_voting_system\Controller\VotingApiController::getResults'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
